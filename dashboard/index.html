@@ -1,0 +1,41 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Monitoring Kurs USD — Data Engineering Pipeline</title>
+  <style>
+    body { font-family: system-ui, sans-serif; max-width: 760px; margin: 40px auto; padding: 0 20px; background: #0f172a; color: #f8fafc; }
+    h1 { font-size: 1.5rem; margin-bottom: 4px; }
+    p { color: #94a3b8; margin-top: 0; }
+    table { width: 100%; border-collapse: collapse; margin-top: 20px; background: #1e293b; border-radius: 8px; overflow: hidden; }
+    th, td { padding: 12px 14px; text-align: left; border-bottom: 1px solid #334155; }
+    th { background: #334155; font-weight: 600; }
+  </style>
+</head>
+<body>
+  <h1>Monitoring Kurs USD (Frankfurter API)</h1>
+  <p>Otomatisasi ETL Pipeline: Bash &bull; curl &bull; jq &bull; SQLite &bull; cron</p>
+  <table>
+    <thead>
+      <tr><th>Tanggal</th><th>Mata Uang</th><th>Kurs (1 USD)</th><th>Diambil Pada</th></tr>
+    </thead>
+    <tbody id="rows"></tbody>
+  </table>
+  <script>
+    fetch('rates.json')
+      .then(r => r.json())
+      .then(data => {
+        const tbody = document.getElementById('rows');
+        data.forEach(item => {
+          tbody.innerHTML += `<tr>
+            <td>${item.tanggal}</td>
+            <td><strong>${item.currency}</strong></td>
+            <td>${Number(item.rate).toLocaleString('id-ID')}</td>
+            <td>${item.waktu_tarik}</td>
+          </tr>`;
+        });
+      });
+  </script>
+</body>
+</html>

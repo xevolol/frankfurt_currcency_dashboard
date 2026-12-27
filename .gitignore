@@ -1,0 +1,7 @@
+data/raw/*
+data/clean/*
+logs/*
+database/*.db
+!data/raw/.gitkeep
+!data/clean/.gitkeep
+!logs/.gitkeep
